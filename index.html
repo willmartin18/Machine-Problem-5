@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Activity 2</title>
+</head>
+<body>
+  <h2>Search for a Value</h2>
+  
+  <p>Enter array values (separated by commas):</p>
+  <input type="text" id="userArray" placeholder="e.g. 10, 20, 30, 40">
+  
+  <p>Enter value to search:</p>
+  <input type="number" id="searchValue" placeholder="e.g. 30">
+  
+  <br><br>
+  <button onclick="searchArray()">Search</button>
+
+  <p id="output"></p>
+
+  <script>
+    function searchArray() {
+      const rawArrayInput = document.getElementById("userArray").value;
+      const targetInput = document.getElementById("searchValue").value;
+      const output = document.getElementById("output");
+
+      if (rawArrayInput === "" || targetInput === "") {
+        output.innerHTML = "Please fill in both fields.";
+        return;
+      }
+
+      const target = Number(targetInput);
+
+      // Parse the comma-separated string into an array manually
+      const rawNumbers = rawArrayInput.split(",");
+      const numbers = [];
+      for (let i = 0; i < rawNumbers.length; i++) {
+        numbers[i] = Number(rawNumbers[i].trim());
+      }
+
+      let foundIndex = -1;
+
+      // Manual linear search (NO indexOf, find, includes, etc.)
+      for (let i = 0; i < numbers.length; i++) {
+        if (numbers[i] === target) {
+          foundIndex = i;
+          break; // Exit loop once found
+        }
+      }
+
+      if (foundIndex !== -1) {
+        output.innerHTML = "Value " + target + " found at index " + foundIndex + ".";
+      } else {
+        output.innerHTML = "Value " + target + " does not exist in the array.";
+      }
+    }
+  </script>
+</body>
+</html>
